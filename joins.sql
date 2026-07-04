@@ -1,0 +1,26 @@
+use emp_details;
+select emp.ename,dept.loc from emp inner join dept on emp.deptno = dept.deptno;
+select * from dept;
+select d.dname,e.sal from emp e inner join dept d on e.deptno=d.deptno  where dname='accounting' ;
+select d.dname,e.sal*12 from emp e inner join dept d on e.deptno=d.deptno where e.sal*12>=2340;
+select e.ename,d.dname from emp e inner join dept d on e.deptno=d.deptno where ename like'%a%';
+select e.ename,d.dname,job from emp e inner join dept d on e.deptno=d.deptno where job='salesman';
+select d.dname,e.job from emp e inner join dept d on e.deptno=d.deptno where job like'S%' and dname like'S%';
+select * from emp;
+select d.dname,e.mgr,empno from emp e inner join dept d on e.deptno=d.deptno where empno=7839;
+select d.dname,e.hiredate from emp e inner join dept d on e.deptno=d.deptno where hiredate>='1984-01-01' and job='accounting' or job='reseacher'; 
+select d.dname,e.ename,e.comm from emp e inner join dept d on e.deptno=d.deptno where e.comm is not null and e.deptno<>20;
+select d.dname,e.empno from emp e inner join dept d on e.deptno=d.deptno where (e.empno=7839 and e.empno=7902) and d.loc='newyork';
+select * from emp;
+select * from dept;
+select * from emp natural join dept;
+select ename,dname,loc  from emp natural join dept;
+select ename,dname,job from emp  natural join dept where job='clerk';
+select ename,sal,loc from emp natural join dept where sal>1500;
+select ename,dname,hiredate from emp natural join dept where hiredate>'1982-01-01';
+select * from emp natural join dept;
+select ename,dname,loc from emp natural join dept;
+select ename,dname from emp natural join dept where job='clerk';
+select ename,sal,loc from emp natural join dept where sal>1500;
+select ename,dname,hiredate from emp natural join dept where hiredate>'1982-01-01';
+
